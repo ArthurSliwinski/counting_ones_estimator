@@ -54,4 +54,37 @@ def estimate_ones(rdd, n: int, t: float, epsilon: float, seed: int =2026):
     }
 
 
+def estimate_ones_custom_sample_size(rdd, n: int, t: float, epsilon: float, s: float, seed: int =2026):
+    if n <= 0:
+        return {
+            "estimate": 0.0,
+            "sample_size": 0,
+            "sample_prob": 0.0,
+            "sampled_ones": 0,
+            "sampled_count": 0,
+        }
+
+    sample_prob = float(s/float(n))
+
+    round_1 = (rdd.map(lambda p: mapper(p, sample_prob=sample_prob, seed=seed))
+                .filter(lambda rec: rec[1])
+                .map(lambda rec: rec[0])
+                .groupByKey()
+                .map(reducer)
+    )
+
+    [(DOLLAR, sampled_ones)] = round_1.collect()
+    estimate = sampled_ones * (n/s)
+
+    return {
+        "estimate": estimate,
+        "n": n,
+        "t": t,
+        "epsilon": epsilon,
+        "sample_size": s,
+        "sample_prob": sample_prob,
+        "sampled_ones": sampled_ones,
+    }
+
+
 

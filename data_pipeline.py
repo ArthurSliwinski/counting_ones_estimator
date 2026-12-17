@@ -3,7 +3,7 @@ from pyspark.sql import SparkSession
 
 def get_spark(app_name="CountingOnes", num_machines=4):
     return (
-        SparkSession.builder.master("local[{machines}]")
+        SparkSession.builder.master(f"local[{num_machines}]")
         .appName(app_name)
         .getOrCreate()
     )
