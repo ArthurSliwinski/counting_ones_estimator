@@ -25,6 +25,8 @@ def generate_synthetic_data(n, k, label='syntehtic_random', seed=2026):
 def generate_scenario_data(n, t, setting):
     if setting == "uniform":
      k = int(0.5*n)
+    elif setting == "approx_t":
+     k = int(0.95 * n)
     elif setting == "conservative":
      k = int(0.1*n)
     elif setting == "below_t":
